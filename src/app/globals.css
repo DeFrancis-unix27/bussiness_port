@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper-50 text-ink-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-200 text-ink-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme("colors.brand.500");
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold leading-none transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-600 text-ink-950 shadow-sm hover:bg-accent-500 active:translate-y-px;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink-900/15 bg-white/80 text-ink-900 hover:border-ink-900/30 hover:bg-white active:translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-800 hover:bg-ink-900/5;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-ink-950 shadow-sm hover:bg-paper-100 active:translate-y-px;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-accent-800;
+  }
+
+  .card {
+    @apply rounded-3xl border border-ink-900/10 bg-white/75 shadow-card;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-ink-800;
+  }
+
+  .input {
+    @apply block w-full rounded-2xl border border-ink-900/20 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition placeholder:text-ink-500/70 hover:border-ink-900/30 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
+  }
+
+  .field-error {
+    @apply mt-2 text-sm font-medium text-red-700;
+  }
+
+  .prose-copy p {
+    @apply mb-4 leading-7 text-ink-700 last:mb-0;
+  }
+
+  .text-link {
+    @apply font-semibold text-brand-700 underline decoration-brand-300 decoration-2 underline-offset-4 hover:text-brand-800 hover:decoration-brand-500;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(15, 42, 74, 0.08) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-wash {
+    background-image:
+      radial-gradient(
+        circle at 15% 0%,
+        rgba(45, 127, 249, 0.12),
+        transparent 34rem
+      ),
+      radial-gradient(
+        circle at 92% 12%,
+        rgba(255, 122, 26, 0.1),
+        transparent 28rem
+      );
+  }
+
+  .demo-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 122, 26, 0.07),
+      rgba(255, 122, 26, 0.07) 8px,
+      transparent 8px,
+      transparent 18px
+    );
+  }
+
+  details[open] > summary + p {
+    animation: fade-up 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .split-parent {
+    color: CanvasText;
+  }
+}
